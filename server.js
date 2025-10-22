@@ -15,6 +15,10 @@ cloudinary.config({
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
+
+app.get('/', (req, res) => {
+  res.send('Cloudinary Backend is running.');
+});
 // Delete image by publicId
 app.delete('/cloudinary/delete/:publicId', async (req, res) => {
   const { publicId } = req.params;
